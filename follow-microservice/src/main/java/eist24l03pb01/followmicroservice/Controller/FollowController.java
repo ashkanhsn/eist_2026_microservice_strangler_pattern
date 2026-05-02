@@ -7,4 +7,14 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping(value = "/follow")
 public class FollowController {
 
+    @PostMapping("/follow")
+    public String follow(@RequestBody User user) {
+        return user.getUserName() + " is followed!";
+    }
+
+    @DeleteMapping("/unfollow")
+    public String unfollow(@RequestBody User user) {
+        return user.getUserName() + " is unfollowed!";
+    }
+
 }
